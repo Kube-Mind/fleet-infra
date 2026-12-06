@@ -62,7 +62,7 @@ spec:
           - name: repo
           - name: branch
       container:
-        image: alpine/git:v2.54.1
+        image: alpine/git:v2.56.1
         workingDir: /work
         volumeMounts:
           - name: work
@@ -87,7 +87,7 @@ spec:
           secret:
             secretName: argowf-external-secret
       container:
-        image: ghcr.io/osscontainertools/kaniko:v1.29.2
+        image: ghcr.io/osscontainertools/kaniko:v1.29.3
         securityContext:
           privileged: true
         resources:
