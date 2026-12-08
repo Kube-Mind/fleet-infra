@@ -62,6 +62,12 @@ gateway:
               - tools
               - tool_choice
               - parallel_tool_calls
+        # ── NVIDIA Nemotron 3.5 Lightning (NIM Cloud) ───────────────────
+        - model_name: nemotron-3.5-lightning
+          litellm_params:
+            model: nvidia_nim/nvidia/nemotron-3.5-lightning-30b-a3b
+            api_key: "os.environ/NVIDIA_NIM_API_KEY"
+            api_base: "https://integrate.api.nvidia.com/v1"
 
 # Management API / SSO
 backend:
