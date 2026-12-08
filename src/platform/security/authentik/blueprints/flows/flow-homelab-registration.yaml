@@ -11,9 +11,6 @@ entries:
       name: Homelab Pending Approval
     id: homelab-pending-approval
     model: authentik_core.group
-    attrs:
-      name: Homelab Pending Approval
-      is_superuser: false
 
   # Enrollment flow
   - identifiers:
@@ -25,6 +22,16 @@ entries:
       title: Register for Homelab Access
       slug: homelab-registration
       designation: enrollment
+      authentication: none
+
+  # Connect registration to the default login page
+  # This is an existing Identification Stage, not a Flow.
+  - identifiers:
+      name: default-authentication-identification
+    id: default-authentication-identification
+    model: authentik_stages_identification.identificationstage
+    attrs:
+      enrollment_flow: !KeyOf homelab-registration-flow
 
   # Username prompt
   - identifiers:
@@ -38,32 +45,6 @@ entries:
       required: true
       placeholder: Username
       order: 0
-
-  # Password prompt
-  - identifiers:
-      name: homelab-registration-password
-    id: registration-password
-    model: authentik_stages_prompt.prompt
-    attrs:
-      field_key: password
-      label: Password
-      type: password
-      required: true
-      placeholder: Password
-      order: 1
-
-  # Password confirmation
-  - identifiers:
-      name: homelab-registration-password-repeat
-    id: registration-password-repeat
-    model: authentik_stages_prompt.prompt
-    attrs:
-      field_key: password_repeat
-      label: Confirm password
-      type: password
-      required: true
-      placeholder: Confirm password
-      order: 2
 
   # User details
   - identifiers:
@@ -98,8 +79,6 @@ entries:
     attrs:
       fields:
         - !KeyOf registration-username
-        - !KeyOf registration-password
-        - !KeyOf registration-password-repeat
 
   - identifiers:
       name: homelab-registration-details
