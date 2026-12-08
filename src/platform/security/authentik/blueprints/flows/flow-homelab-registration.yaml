@@ -25,16 +25,15 @@ entries:
       authentication: none
 
   # Connect registration to the default login page
-  # This is an existing Identification Stage, not a Flow.
   - identifiers:
       name: default-authentication-identification
     model: authentik_stages_identification.identificationstage
     state: present
     attrs:
-      enrollment_flow: !Find
-        - authentik_flows.flow
-        - - slug
-          - homelab-registration
+      enrollment_flow: !Find [
+        authentik_flows.flow,
+        [slug, "homelab-registration"]
+      ]
 
   # Username prompt
   - identifiers:
