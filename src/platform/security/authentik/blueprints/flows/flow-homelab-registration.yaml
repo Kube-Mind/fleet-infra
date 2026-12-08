@@ -29,6 +29,9 @@ entries:
       name: default-authentication-identification
     model: authentik_stages_identification.identificationstage
     state: present
+    user_fields:
+      - username
+      - email
     attrs:
       enrollment_flow: !Find [
         authentik_flows.flow,
