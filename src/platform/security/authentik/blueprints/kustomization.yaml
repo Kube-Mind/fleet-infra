@@ -29,4 +29,5 @@ configMapGenerator:
       - ./apps/app-openwebui.yaml
       - ./groups/group-openwebui.yaml
       - ./flows/flow-default-provider-authorization-one-time-consent.yaml
+      - ./flows/flow-homelab-registration.yaml
       - ./users/user-admin.yaml

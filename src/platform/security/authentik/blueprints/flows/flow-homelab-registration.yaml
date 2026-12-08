@@ -1,0 +1,142 @@
+
+version: 1
+metadata:
+  name: Homelab self-registration
+  labels:
+    blueprints.goauthentik.io/instantiate: "true"
+
+entries:
+  # Group for newly registered users
+  - identifiers:
+      name: Homelab Pending Approval
+    id: homelab-pending-approval
+    model: authentik_core.group
+    attrs:
+      name: Homelab Pending Approval
+      is_superuser: false
+
+  # Enrollment flow
+  - identifiers:
+      slug: homelab-registration
+    id: homelab-registration-flow
+    model: authentik_flows.flow
+    attrs:
+      name: Homelab Self Registration
+      title: Register for Homelab Access
+      slug: homelab-registration
+      designation: enrollment
+
+  # Username prompt
+  - identifiers:
+      name: homelab-registration-username
+    id: registration-username
+    model: authentik_stages_prompt.prompt
+    attrs:
+      field_key: username
+      label: Username
+      type: username
+      required: true
+      placeholder: Username
+      order: 0
+
+  # Password prompt
+  - identifiers:
+      name: homelab-registration-password
+    id: registration-password
+    model: authentik_stages_prompt.prompt
+    attrs:
+      field_key: password
+      label: Password
+      type: password
+      required: true
+      placeholder: Password
+      order: 1
+
+  # Password confirmation
+  - identifiers:
+      name: homelab-registration-password-repeat
+    id: registration-password-repeat
+    model: authentik_stages_prompt.prompt
+    attrs:
+      field_key: password_repeat
+      label: Confirm password
+      type: password
+      required: true
+      placeholder: Confirm password
+      order: 2
+
+  # User details
+  - identifiers:
+      name: homelab-registration-name
+    id: registration-name
+    model: authentik_stages_prompt.prompt
+    attrs:
+      field_key: name
+      label: Full name
+      type: text
+      required: true
+      placeholder: Full name
+      order: 0
+
+  - identifiers:
+      name: homelab-registration-email
+    id: registration-email
+    model: authentik_stages_prompt.prompt
+    attrs:
+      field_key: email
+      label: Email
+      type: email
+      required: true
+      placeholder: Email address
+      order: 1
+
+  # Registration prompt stages
+  - identifiers:
+      name: homelab-registration-credentials
+    id: registration-credentials-stage
+    model: authentik_stages_prompt.promptstage
+    attrs:
+      fields:
+        - !KeyOf registration-username
+        - !KeyOf registration-password
+        - !KeyOf registration-password-repeat
+
+  - identifiers:
+      name: homelab-registration-details
+    id: registration-details-stage
+    model: authentik_stages_prompt.promptstage
+    attrs:
+      fields:
+        - !KeyOf registration-name
+        - !KeyOf registration-email
+
+  # Create user as inactive and assign pending group
+  - identifiers:
+      name: homelab-registration-user-write
+    id: registration-user-write-stage
+    model: authentik_stages_user_write.userwritestage
+    attrs:
+      user_creation_mode: always_create
+      create_users_as_inactive: true
+      create_users_group: !KeyOf homelab-pending-approval
+      user_type: external
+      user_path_template: users/external
+
+  # Bind registration stages to enrollment flow
+  - identifiers:
+      target: !KeyOf homelab-registration-flow
+      stage: !KeyOf registration-credentials-stage
+      order: 10
+    model: authentik_flows.flowstagebinding
+
+  - identifiers:
+      target: !KeyOf homelab-registration-flow
+      stage: !KeyOf registration-details-stage
+      order: 20
+    model: authentik_flows.flowstagebinding
+
+  - identifiers:
+      target: !KeyOf homelab-registration-flow
+      stage: !KeyOf registration-user-write-stage
+      order: 30
+    model: authentik_flows.flowstagebinding
