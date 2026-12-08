@@ -1,0 +1,16 @@
+
+version: 1
+metadata:
+  name: Default Authentication Flow - Registration
+
+entries:
+  - identifiers:
+      name: default-authentication-identification
+    id: default-authentication-identification
+    model: authentik_stages_identification.identificationstage
+    state: present
+    attrs:
+      enrollment_flow: !Find [
+        authentik_flows.flow,
+        [slug, homelab-registration]
+      ]
