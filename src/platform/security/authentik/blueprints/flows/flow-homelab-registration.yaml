@@ -34,7 +34,9 @@ entries:
       user_fields:
         - email
         - username
-      enrollment_flow: !KeyOf homelab-registration-flow
+      enrollment_flow: !Find
+        - authentik_flows.flow
+        - [slug, homelab-registration]
 
   # Username prompt
   - identifiers:
