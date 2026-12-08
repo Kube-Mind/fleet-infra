@@ -27,7 +27,7 @@ entries:
   # Connect registration to the default login page
   # This is an existing Identification Stage, not a Flow.
   - identifiers:
-    name: default-authentication-identification
+      name: default-authentication-identification
     id: default-authentication-identification
     model: authentik_stages_identification.identificationstage
     state: present
