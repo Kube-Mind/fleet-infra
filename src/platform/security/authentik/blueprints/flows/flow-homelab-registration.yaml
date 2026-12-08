@@ -31,6 +31,9 @@ entries:
     model: authentik_stages_identification.identificationstage
     state: present
     attrs:
+      user_fields:
+        - email
+        - username
       enrollment_flow: !KeyOf homelab-registration-flow
 
   # Username prompt
