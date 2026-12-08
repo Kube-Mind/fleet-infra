@@ -119,8 +119,8 @@ entries:
       user_creation_mode: always_create
       create_users_as_inactive: true
       create_users_group: !KeyOf homelab-pending-approval
-      user_type: external
-      user_path_template: users/external
+      user_type: internal
+      user_path_template: users/internal
 
   # Bind registration stages to enrollment flow
   - identifiers:
