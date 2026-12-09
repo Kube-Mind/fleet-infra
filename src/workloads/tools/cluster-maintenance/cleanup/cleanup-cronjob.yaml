@@ -71,7 +71,7 @@ spec:
           restartPolicy: Never
           containers:
             - name: cleanup
-              image: ocr.jcan.dev/library/k8s-utils:26.12.07
+              image: ocr.jcan.dev/library/k8s-utils:26.12.08
               imagePullPolicy: IfNotPresent
               command:
                 - /bin/sh
