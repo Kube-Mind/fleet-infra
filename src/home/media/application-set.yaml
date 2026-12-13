@@ -41,8 +41,7 @@ spec:
         repoURL: https://github.com/Kube-Mind/fleet-infra.git
         targetRevision: main
         path: 'src/home/media/{{ .name }}'
-        kustomize:
-          skipSchemaValidation: true
+        kustomize: {} # Let Kustomize handle naming
       destination:
         namespace: '{{ .name }}'
         server: https://kubernetes.default.svc
