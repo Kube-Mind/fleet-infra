@@ -130,7 +130,7 @@ initContainer:
     registry: index.docker.io
     repository: alpine
     # -- If unset use latest
-    tag: "3.24"
+    tag: "3.25"
     sha: ""
     pullPolicy: IfNotPresent
 
@@ -188,7 +188,7 @@ rclone:
     registry: index.docker.io
     repository: rclone/rclone
     # -- If unset use latest
-    tag: 1.76.0
+    tag: 1.76.1
     sha: ""
     pullPolicy: IfNotPresent
 
