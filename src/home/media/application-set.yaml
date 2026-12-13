@@ -13,6 +13,8 @@ metadata:
     app.kubernetes.io/part-of: home
     app.kubernetes.io/managed-by: argo-cd
 spec:
+  syncPolicy:
+    preserveResourcesOnDeletion: true
   goTemplate: true
   goTemplateOptions: ["missingkey=error"]
   generators:
@@ -46,7 +48,6 @@ spec:
         namespace: '{{ .name }}'
         server: https://kubernetes.default.svc
       syncPolicy:
-        preserveResourcesOnDeletion: true
         retry:
           limit: 1
           backoff:
